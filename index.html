@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情人节快乐 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #ffe6f2;
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        /* 主标题样式 */
+        .title {
+            color: #e63946;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        /* 祝福语样式 */
+        .message {
+            color: #d62828;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 80%;
+            margin-bottom: 3rem;
+        }
+        /* 爱心动画容器 */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 不影响点击 */
+            z-index: -1;
+        }
+        /* 响应式适配手机 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            .message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">情人节快乐 ❤️</h1>
+    <div class="message">
+        愿星光落满你肩头，爱意填满你心口<br>
+        往后余生，四季有你，皆是浪漫
+    </div>
+    <div class="hearts"></div>
+
+    <script>
+        // 自定义祝福语（你可以修改这里的文字）
+        const customMessage = "你可以在这里修改专属祝福语～";
+        // 如果需要替换默认祝福语，取消下面这行注释
+        // document.querySelector('.message').innerHTML = customMessage;
+
+        // 爱心动画逻辑
+        function createHeart() {
+            const heart = document.createElement('div');
+            // 随机大小
+            const size = Math.random() * 20 + 10 + 'px';
+            // 随机位置
+            const left = Math.random() * 100 + '%';
+            // 随机颜色（粉色系）
+            const colors = ['#ff8fa3', '#ffb3c1', '#ff6b81', '#ff4757'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            heart.style.cssText = `
+                position: absolute;
+                left: ${left};
+                bottom: -20px;
+                width: ${size};
+                height: ${size};
+                background-color: ${color};
+                transform: rotate(45deg);
+                animation: float 6s linear infinite;
+                opacity: ${Math.random() * 0.8 + 0.2};
+            `;
+            // 爱心的伪元素（补全爱心形状）
+            heart.innerHTML = `
+                <style>
+                    ${heart.tagName}[style]::before, ${heart.tagName}[style]::after {
+                        content: '';
+                        position: absolute;
+                        width: ${size};
+                        height: ${size};
+                        background-color: ${color};
+                        border-radius: 50%;
+                    }
+                    ${heart.tagName}[style]::before {
+                        top: -50%;
+                        left: 0;
+                    }
+                    ${heart.tagName}[style]::after {
+                        top: 0;
+                        left: -50%;
+                    }
+                    @keyframes float {
+                        0% {
+                            transform: rotate(45deg) translateY(0);
+                        }
+                        100% {
+                            transform: rotate(45deg) translateY(-100vh);
+                        }
+                    }
+                </style>
+            `;
+
+            document.querySelector('.hearts').appendChild(heart);
+            // 移除超出屏幕的爱心，避免性能问题
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        // 每隔300ms生成一个爱心
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
